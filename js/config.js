@@ -15,19 +15,19 @@ window.APP_CONFIG = {
   assignments: {
     tugas1: {
       deadline: "Senin, 15 Desember 2026 | 23:59 WIB",
-      formUrl: "https://docs.google.com/forms/d/e/CONTOH-LINK-TUGAS-1/viewform"
+      formUrl: "https://drive.google.com/drive/folders/1uI5Xi6CkJ7WBGzXV_eMjpUb8xrVBCCuS?usp=sharing"
     },
     tugas2: {
       deadline: "Senin, 22 Desember 2026 | 23:59 WIB",
-      formUrl: "https://docs.google.com/forms/d/e/CONTOH-LINK-TUGAS-2/viewform"
+      formUrl: "https://drive.google.com/drive/folders/1uI5Xi6CkJ7WBGzXV_eMjpUb8xrVBCCuS?usp=sharing"
     },
     tugas3: {
       deadline: "Senin, 29 Desember 2026 | 23:59 WIB",
-      formUrl: "https://docs.google.com/forms/d/e/CONTOH-LINK-TUGAS-3/viewform"
+      formUrl: "https://drive.google.com/drive/folders/1uI5Xi6CkJ7WBGzXV_eMjpUb8xrVBCCuS?usp=sharing"
     },
     tugas4: {
       deadline: "Senin, 5 Januari 2027 | 23:59 WIB",
-      formUrl: "https://docs.google.com/forms/d/e/CONTOH-LINK-TUGAS-4/viewform"
+      formUrl: "https://drive.google.com/drive/folders/1uI5Xi6CkJ7WBGzXV_eMjpUb8xrVBCCuS?usp=sharing"
     }
   },
 

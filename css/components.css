@@ -1,0 +1,1170 @@
+/* ==========================================================================
+   css/components.css
+   Tombol, kartu, progress bar, sidebar materi, tugas, simulasi, kuis, glosarium
+   ========================================================================== */
+
+/* Tombol Utama & Variasi (Kontras dijaga ketat) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Sunset Orange -> Teks Oiler Navy wajib */
+.btn-primary {
+  background-color: var(--sunset-orange);
+  color: var(--oiler-navy);
+  box-shadow: 0 6px 16px rgba(243, 107, 46, 0.32);
+}
+
+.btn-primary:hover {
+  background-color: var(--sunset-orange-hover);
+  color: var(--oiler-navy);
+  box-shadow: 0 10px 22px rgba(243, 107, 46, 0.42);
+}
+
+/* Mango -> Teks Oiler Navy wajib */
+.btn-mango {
+  background-color: var(--mango);
+  color: var(--oiler-navy);
+  box-shadow: 0 6px 16px rgba(245, 154, 30, 0.28);
+}
+
+.btn-mango:hover {
+  background-color: #ffab38;
+  color: var(--oiler-navy);
+}
+
+/* Brilliant Blue -> Teks Putih wajib */
+.btn-blue {
+  background-color: var(--brilliant-blue);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(37, 60, 150, 0.25);
+}
+
+.btn-blue:hover {
+  background-color: var(--brilliant-blue-dark);
+  color: var(--white);
+}
+
+/* Ocean Water -> Teks Oiler Navy wajib */
+.btn-ocean {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+}
+
+.btn-ocean:hover {
+  background-color: #afdcd9;
+  color: var(--oiler-navy);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--white);
+  border: 2px solid var(--ocean-water);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================================================
+   Kartu & Grid Umum
+   ========================================================================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--ocean-water);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--mango);
+}
+
+.card-ocean {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border-color: transparent;
+}
+
+.card-ocean:hover {
+  border-color: var(--brilliant-blue);
+}
+
+/* Progress Bar Belajar (Mango di atas trek lembut) */
+.progress-box {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 30px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1.5px solid rgba(25, 36, 78, 0.14);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--mango), var(--sunset-orange));
+  border-radius: var(--radius-pill);
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Kartu Bab di Beranda */
+.chapter-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  position: relative;
+}
+
+.chapter-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chapter-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--mango);
+  color: var(--oiler-navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+}
+
+.chapter-card.is-done {
+  border-color: var(--mango);
+  background-color: var(--ocean-water-light);
+}
+
+.badge-done {
+  background-color: var(--brilliant-blue);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Halaman Materi (Sidebar + Konten Bab)
+   ========================================================================== */
+.materi-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.materi-sidebar {
+  position: sticky;
+  top: calc(var(--navbar-height) + 20px);
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.materi-sidebar h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.sidebar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sidebar-btn {
+  width: 100%;
+  text-align: left;
+  background-color: var(--white);
+  color: var(--oiler-navy);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sidebar-btn:hover {
+  transform: translateX(4px);
+  border-color: var(--mango);
+}
+
+.sidebar-btn.active {
+  background-color: var(--brilliant-blue);
+  color: var(--white);
+}
+
+.sidebar-status {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.sidebar-btn.done .sidebar-status {
+  background-color: var(--mango);
+  color: var(--oiler-navy);
+}
+
+.materi-content {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--ocean-water);
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.materi-content.chapter-leaving {
+  animation: pagePopupLeave 0.12s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.materi-content.chapter-entering {
+  animation: pagePopupEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.materi-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--ocean-water);
+}
+
+.materi-body h3 {
+  font-size: 1.35rem;
+  margin: 24px 0 10px;
+}
+
+.materi-body > p,
+.materi-body > ul,
+.materi-body > ol {
+  max-width: 78ch;
+}
+
+.materi-body p {
+  margin-bottom: 12px;
+}
+
+.materi-body ul, .materi-body ol {
+  margin: 10px 0 16px 22px;
+}
+
+.materi-body li {
+  margin-bottom: 6px;
+}
+
+.diagram-box {
+  background-color: var(--ocean-water-light);
+  border: 2px solid var(--ocean-water);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.diagram-box figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brilliant-blue);
+}
+
+.callout-box {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border-left: 6px solid var(--sunset-orange);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+
+.callout-box.callout-mango {
+  background-color: var(--mango-soft);
+  border-left-color: var(--mango);
+}
+
+.callout-box h4 {
+  color: var(--brilliant-blue);
+  margin-bottom: 6px;
+  font-size: 1.08rem;
+}
+
+/* Tabel Perbandingan Materi */
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ocean-water);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.data-table th {
+  background-color: var(--brilliant-blue);
+  color: var(--white);
+  font-family: var(--font-heading);
+  text-align: left;
+  padding: 12px 14px;
+}
+
+.data-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--ocean-water);
+  vertical-align: top;
+}
+
+.data-table tr:nth-child(even) td {
+  background-color: var(--ocean-water-light);
+}
+
+/* Latihan Singkat di Akhir Bab */
+.practice-box {
+  background-color: var(--ocean-water-light);
+  border: 2px solid var(--ocean-water);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-top: 28px;
+}
+
+.practice-item {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-top: 14px;
+  border: 1.5px solid var(--ocean-water);
+}
+
+.practice-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.practice-opt-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--ocean-water);
+  background-color: var(--white);
+  color: var(--oiler-navy);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.practice-opt-btn:hover:not(:disabled) {
+  border-color: var(--brilliant-blue);
+  background-color: var(--ocean-water-light);
+}
+
+.practice-opt-btn.correct {
+  background-color: var(--ocean-water);
+  border-color: var(--brilliant-blue);
+  animation: popSuccess 0.35s ease;
+}
+
+.practice-opt-btn.wrong {
+  background-color: #ffd9cc;
+  border-color: var(--sunset-orange);
+}
+
+.practice-feedback {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.practice-feedback.ok {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+}
+
+.practice-feedback.err {
+  background-color: #ffe3d8;
+  color: var(--oiler-navy);
+}
+
+.materi-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ocean-water);
+}
+
+/* ==========================================================================
+   Halaman Tugas
+   ========================================================================== */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: var(--white);
+  border: 2.5px solid var(--ocean-water);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast);
+}
+
+.task-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--sunset-orange);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-bab-badge {
+  background-color: var(--mango);
+  color: var(--oiler-navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.task-deadline {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.task-detail-block {
+  background-color: var(--ocean-water-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.task-detail-block h4 {
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+}
+
+.task-detail-block ul {
+  margin-left: 18px;
+  font-size: 0.94rem;
+}
+
+.task-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 2px dashed var(--ocean-water);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.task-format {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brilliant-blue);
+  background-color: var(--ocean-water-light);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+}
+
+/* ==========================================================================
+   Halaman Simulasi Interaktif
+   ========================================================================== */
+.sim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.sim-tab-btn {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border: 2px solid transparent;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sim-tab-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--brilliant-blue);
+}
+
+.sim-tab-btn.active {
+  background-color: var(--brilliant-blue);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.sim-panel {
+  display: none;
+  background-color: var(--white);
+  border: 2px solid var(--ocean-water);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  min-height: 420px;
+  box-shadow: var(--shadow-md);
+  transform-origin: center top;
+}
+
+.sim-panel.active {
+  display: block;
+}
+
+.sim-panel.panel-leaving {
+  display: block;
+  animation: pagePopupLeave 0.12s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.sim-panel.panel-entering {
+  display: block;
+  animation: pagePopupEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.sim-grid > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sim-grid > .sim-canvas-wrap {
+  justify-content: center;
+}
+
+.sim-panel .card:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  border-color: transparent;
+}
+
+.sim-controls {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 0.94rem;
+  margin-bottom: 6px;
+}
+
+.control-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--sunset-orange);
+  cursor: pointer;
+}
+
+.control-group input[type="number"],
+.control-group input[type="text"],
+.control-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid rgba(25, 36, 78, 0.18);
+  background-color: var(--white);
+  color: var(--oiler-navy);
+  font-weight: 700;
+}
+
+.sim-canvas-wrap {
+  background-color: var(--oiler-navy);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  color: var(--white);
+}
+
+.sim-canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.sim-readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.readout-pill {
+  background-color: var(--ocean-water-light);
+  color: var(--oiler-navy);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: center;
+  border: 2px solid var(--ocean-water);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.readout-pill span {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.readout-pill strong {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--brilliant-blue);
+}
+
+.mod-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.preset-grid .btn {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.mod-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brilliant-blue);
+  background-color: var(--white);
+  color: var(--brilliant-blue);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mod-btn.active {
+  background-color: var(--sunset-orange);
+  border-color: var(--sunset-orange);
+  color: var(--oiler-navy);
+}
+
+/* ==========================================================================
+   Halaman Kuis
+   ========================================================================== */
+.quiz-box {
+  max-width: 920px;
+  margin: 0 auto;
+  background-color: var(--white);
+  border: 2px solid var(--ocean-water);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  transform-origin: center top;
+}
+
+.quiz-box.quiz-popup {
+  animation: pagePopupEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.quiz-box .grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.quiz-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ocean-water);
+  background-color: var(--white);
+  color: var(--oiler-navy);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.quiz-option:hover {
+  border-color: var(--brilliant-blue);
+  background-color: var(--ocean-water-light);
+  transform: translateX(4px);
+}
+
+.quiz-option.selected {
+  background-color: var(--mango);
+  border-color: var(--sunset-orange);
+  color: var(--oiler-navy);
+}
+
+.quiz-opt-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  flex-shrink: 0;
+}
+
+.quiz-option.selected .quiz-opt-letter {
+  background-color: var(--oiler-navy);
+  color: var(--white);
+}
+
+.quiz-score-banner {
+  background-color: var(--oiler-navy);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.quiz-score-num {
+  font-family: var(--font-heading);
+  font-size: 3.2rem;
+  color: var(--mango);
+  line-height: 1.1;
+}
+
+.review-item {
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  border: 2px solid var(--ocean-water);
+  background-color: var(--ocean-water-light);
+}
+
+.review-item.is-wrong {
+  border-color: var(--sunset-orange);
+  background-color: #fff3ee;
+}
+
+/* ==========================================================================
+   Halaman Glosarium & Tentang
+   ========================================================================== */
+.search-bar-wrap {
+  max-width: 620px;
+  margin: 0 auto 18px;
+  position: relative;
+}
+
+.glossary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 28px;
+  max-width: 820px;
+}
+
+.filter-pill {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border: 2px solid transparent;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--brilliant-blue);
+}
+
+.filter-pill.active {
+  background-color: var(--brilliant-blue);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed rgba(25, 36, 78, 0.16);
+}
+
+.profile-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background-color: var(--brilliant-blue);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--brilliant-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--oiler-navy);
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--sunset-orange);
+}
+
+.glossary-term {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.glossary-cat {
+  display: inline-block;
+  background-color: var(--mango);
+  color: var(--oiler-navy);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+.tentang-grid {
+  align-items: start;
+}
+
+.tentang-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-card {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.profile-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(25, 36, 78, 0.14);
+}
+
+.profile-table td:first-child {
+  font-weight: 800;
+  width: 170px;
+  color: var(--brilliant-blue);
+}
+
+.ref-list {
+  margin-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.ref-list a {
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Galeri Video Pembelajaran YouTube
+   ========================================================================== */
+.video-section-divider {
+  margin-top: 56px;
+  padding-top: 42px;
+  border-top: 2px dashed var(--ocean-water);
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.video-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--oiler-navy);
+  border: 2px solid var(--ocean-water);
+}
+
+.video-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-thumb-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: var(--oiler-navy);
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+}
+
+.video-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+  opacity: 0.9;
+}
+
+.video-thumb-btn:hover img {
+  transform: scale(1.04);
+  opacity: 1;
+}
+
+.video-play-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(25, 36, 78, 0.12) 0%, rgba(25, 36, 78, 0.55) 100%);
+}
+
+.video-play-circle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background-color: var(--sunset-orange);
+  color: var(--oiler-navy);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px rgba(25, 36, 78, 0.45);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.video-thumb-btn:hover .video-play-circle {
+  transform: scale(1.1);
+  background-color: var(--mango);
+}
+
+.video-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.video-lang-badge {
+  background-color: var(--ocean-water);
+  color: var(--oiler-navy);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.video-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.video-channel {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--brilliant-blue);
+}
+
+.materi-videos-box {
+  background-color: var(--ocean-water-light);
+  border: 2px solid var(--ocean-water);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-top: 28px;
+}

@@ -1,0 +1,114 @@
+/* ==========================================================================
+   css/responsive.css
+   Responsivitas untuk laptop kecil, tablet, dan HP
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .materi-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    background-color: var(--brilliant-blue);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 20px 24px;
+    gap: 8px;
+    box-shadow: 0 14px 28px rgba(25, 36, 78, 0.35);
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--transition-smooth), opacity var(--transition-fast);
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    padding: 11px 16px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .materi-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .materi-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .quiz-box .grid-3,
+  .sim-readout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 46px 0 58px;
+  }
+
+  .section-pad {
+    padding: 36px 0 52px;
+  }
+
+  .materi-content,
+  .quiz-box,
+  .sim-panel,
+  .task-card {
+    padding: 20px 16px;
+  }
+
+  .materi-nav-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .materi-nav-footer .btn {
+    width: 100%;
+  }
+}

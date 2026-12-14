@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Nirkabel — Media Pembelajaran Interaktif</title>
+  <meta name="description" content="Media pembelajaran interaktif Sistem Nirkabel untuk mahasiswa Teknik Informatika: Materi 8 Bab, Tugas, Simulasi Gelombang & Modulasi, Kuis, dan Glosarium." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Fredoka (Judul) & Nunito (Isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css?v=23" />
+  <link rel="stylesheet" href="css/style.css?v=23" />
+  <link rel="stylesheet" href="css/components.css?v=23" />
+  <link rel="stylesheet" href="css/responsive.css?v=23" />
+</head>
+<body>
+  <!-- ======================================================================
+       NAVBAR (Menu Tugas ditempatkan tepat setelah menu Materi)
+       ====================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <circle cx="16" cy="23" r="3" fill="#f59a1e"/>
+            <path d="M9 17a10 10 0 0 1 14 0" fill="none" stroke="#c4e7e5" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M4 12a17 17 0 0 1 24 0" fill="none" stroke="#f36b2e" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Sistem Nirkabel</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+          <li><a href="#tujuan" class="nav-link">Tujuan</a></li>
+          <li><a href="#materi" class="nav-link nav-focus">Materi</a></li>
+          <li><a href="#tugas" class="nav-link nav-focus">Tugas</a></li>
+          <li><a href="#simulasi" class="nav-link">Simulasi</a></li>
+          <li><a href="#kuis" class="nav-link">Kuis</a></li>
+          <li><a href="#glosarium" class="nav-link">Glosarium</a></li>
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-transition-bar" id="page-transition-bar" aria-hidden="true"></div>
+
+  <main class="main-content">
+    <!-- ====================================================================
+         1. HALAMAN BERANDA
+         ==================================================================== -->
+    <section id="page-beranda" class="page-section active">
+      <div class="hero">
+        <!-- Pola SVG Dekoratif Buatan Sendiri: Tech Grid, Gelombang Berlapis, Cincin Sinyal, & Kilau Bintang -->
+        <svg class="hero-svg-bg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="heroTechGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+              <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#c4e7e5" stroke-opacity="0.06" stroke-width="1"/>
+              <circle cx="0" cy="0" r="1.3" fill="#c4e7e5" fill-opacity="0.18"/>
+            </pattern>
+            <linearGradient id="ribbonGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#253c96" stop-opacity="0.35"/>
+              <stop offset="50%" stop-color="#c4e7e5" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#f36b2e" stop-opacity="0.16"/>
+            </linearGradient>
+            <linearGradient id="ribbonGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f36b2e" stop-opacity="0.12"/>
+              <stop offset="55%" stop-color="#f59a1e" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="#253c96" stop-opacity="0.28"/>
+            </linearGradient>
+            <linearGradient id="waveStroke1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c4e7e5" stop-opacity="0.05"/>
+              <stop offset="45%" stop-color="#c4e7e5" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#f59a1e" stop-opacity="0.28"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Lapisan 1: Grid koordinat RF halus -->
+          <rect width="1440" height="520" fill="url(#heroTechGrid)"/>
+
+          <!-- Lapisan 2: Pita gelombang transparan berlapis -->
+          <g class="anim-wave-1">
+            <path d="M-100,340 C180,255 440,425 740,330 C1040,235 1280,395 1540,305 L1540,520 L-100,520 Z" fill="url(#ribbonGrad1)"/>
+            <path d="M-100,340 C180,255 440,425 740,330 C1040,235 1280,395 1540,305" fill="none" stroke="url(#waveStroke1)" stroke-width="2.2"/>
+          </g>
+          <g class="anim-wave-2">
+            <path d="M-100,395 C220,460 500,300 810,385 C1120,470 1320,315 1560,375 L1560,520 L-100,520 Z" fill="url(#ribbonGrad2)"/>
+            <path d="M-100,395 C220,460 500,300 810,385 C1120,470 1320,315 1560,375" fill="none" stroke="#f36b2e" stroke-opacity="0.26" stroke-width="1.8"/>
+          </g>
+
+          <!-- Lapisan 4: Kilau bintang 4-sudut rapi di ruang langit kosong (aman dari teks & navbar) -->
+          <path class="anim-twinkle" d="M 735 58 Q 735 66 743 66 Q 735 66 735 74 Q 735 66 727 66 Q 735 66 735 58 Z" fill="#f59a1e"/>
+          <path class="anim-twinkle-slow" d="M 1365 78 Q 1365 88 1375 88 Q 1365 88 1365 98 Q 1365 88 1355 88 Q 1365 88 1365 78 Z" fill="#c4e7e5"/>
+          <path class="anim-twinkle" d="M 850 165 Q 850 172 857 172 Q 850 172 850 179 Q 850 172 843 172 Q 850 172 850 165 Z" fill="#c4e7e5"/>
+          <path class="anim-twinkle-slow" d="M 52 245 Q 52 252 59 252 Q 52 252 52 259 Q 52 252 45 252 Q 52 252 52 245 Z" fill="#f59a1e"/>
+          <circle class="anim-twinkle" cx="1290" cy="185" r="2.5" fill="#f59a1e"/>
+          <circle class="anim-twinkle-slow" cx="660" cy="128" r="2.2" fill="#c4e7e5"/>
+          <circle class="anim-twinkle" cx="1395" cy="290" r="2.8" fill="#f36b2e"/>
+        </svg>
+
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-tag">E-Learning Teknik Informatika</span>
+            <h1 class="hero-title">Belajar <span>Sistem Nirkabel</span> Secara Interaktif</h1>
+            <p class="hero-desc">
+              Pahami cara kerja gelombang radio, modulasi, propagasi sinyal, teknologi Wi-Fi 7 hingga 5G &amp; LoRa, serta keamanan jaringan nirkabel melalui materi terstruktur, simulasi langsung, tugas terarah, dan kuis.
+            </p>
+            <div class="hero-actions">
+              <a href="#materi" class="btn btn-primary">Mulai Belajar →</a>
+              <a href="#tugas" class="btn btn-mango">Buka Daftar Tugas</a>
+              <a href="#simulasi" class="btn btn-outline-light">Coba Simulasi</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat-pill"><strong>8 Bab</strong> Materi Lengkap</div>
+              <div class="hero-stat-pill"><strong>4 Tugas</strong> Terstruktur</div>
+              <div class="hero-stat-pill"><strong>3 Simulasi</strong> Real-Time</div>
+              <div class="hero-stat-pill"><strong>20 Soal</strong> Kuis Acak</div>
+            </div>
+          </div>
+
+          <div class="hero-illustration">
+            <div class="hero-card-visual">
+              <svg viewBox="0 0 360 296" width="360" height="296" role="img" aria-label="Ilustrasi menara sinyal dan aliran paket data nirkabel beranimasi">
+                <defs>
+                  <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f36b2e" stop-opacity="0.55"/>
+                    <stop offset="55%" stop-color="#f59a1e" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#19244e" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="towerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#c4e7e5"/>
+                    <stop offset="100%" stop-color="#5da8b8"/>
+                  </linearGradient>
+                  <!-- Jalur melengkung aliran paket dari antena ke Wi-Fi 7 & 5G/IoT -->
+                  <path id="pathToWifi" d="M 180 92 Q 92 108 70 194"/>
+                  <path id="pathTo5G" d="M 180 92 Q 268 108 290 194"/>
+                </defs>
+
+                <!-- Bintang kecil berkilau -->
+                <path class="anim-twinkle" d="M 48 44 Q 48 51 55 51 Q 48 51 48 58 Q 48 51 41 51 Q 48 51 48 44 Z" fill="#f59a1e"/>
+                <circle class="anim-twinkle-slow" cx="312" cy="52" r="3.2" fill="#c4e7e5"/>
+                <circle class="anim-twinkle" cx="300" cy="136" r="2.5" fill="#f59a1e"/>
+                <circle class="anim-twinkle-slow" cx="56" cy="140" r="2.5" fill="#c4e7e5"/>
+
+                <!-- Cahaya latar pemancar -->
+                <circle cx="180" cy="92" r="64" fill="url(#beaconGlow)"/>
+
+                <!-- Gelombang radar konsentris halus berurutan (bebas dari tepi atas) -->
+                <circle class="anim-radar anim-radar-1" cx="180" cy="92" r="46" fill="none" stroke="#c4e7e5" stroke-width="2.5"/>
+                <circle class="anim-radar anim-radar-2" cx="180" cy="92" r="46" fill="none" stroke="#f59a1e" stroke-width="2.5"/>
+                <circle class="anim-radar anim-radar-3" cx="180" cy="92" r="46" fill="none" stroke="#f36b2e" stroke-width="2.5"/>
+
+                <!-- Jalur transmisi data putus-putus mengalir -->
+                <use href="#pathToWifi" fill="none" stroke="#c4e7e5" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="6 6" class="anim-dash-flow"/>
+                <use href="#pathTo5G" fill="none" stroke="#f59a1e" stroke-opacity="0.5" stroke-width="2.5" stroke-dasharray="6 6" class="anim-dash-flow"/>
+
+                <!-- Paket data bercahaya bergerak sepanjang jalur lengkung -->
+                <circle r="5.5" fill="#c4e7e5">
+                  <animateMotion dur="2.1s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                    <mpath href="#pathToWifi"/>
+                  </animateMotion>
+                </circle>
+                <circle r="3.5" fill="#ffffff">
+                  <animateMotion dur="2.1s" begin="-1.05s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                    <mpath href="#pathToWifi"/>
+                  </animateMotion>
+                </circle>
+
+                <circle r="5.5" fill="#f59a1e">
+                  <animateMotion dur="2.1s" begin="-0.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                    <mpath href="#pathTo5G"/>
+                  </animateMotion>
+                </circle>
+                <circle r="3.5" fill="#f36b2e">
+                  <animateMotion dur="2.1s" begin="-1.45s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+                    <mpath href="#pathTo5G"/>
+                  </animateMotion>
+                </circle>
+
+                <!-- Menara Antena Modern -->
+                <path d="M180 102 L152 224 L208 224 Z" fill="rgba(196, 231, 229, 0.08)" stroke="url(#towerGrad)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <line x1="168" y1="150" x2="192" y2="150" stroke="#c4e7e5" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="162" y1="176" x2="198" y2="176" stroke="#c4e7e5" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="157" y1="202" x2="203" y2="202" stroke="#c4e7e5" stroke-width="2.8" stroke-linecap="round"/>
+                <rect x="138" y="224" width="84" height="10" rx="5" fill="#253c96" stroke="#c4e7e5" stroke-width="1.8"/>
+
+                <!-- Titik pemancar utama berdenyut lembut -->
+                <circle class="anim-beacon" cx="180" cy="92" r="9.5" fill="#f36b2e" stroke="#ffffff" stroke-width="2"/>
+
+                <!-- Bar Spektrum Sinyal Mini di Bawah Menara -->
+                <g transform="translate(148, 252)">
+                  <rect class="anim-eq anim-eq-1" x="0" y="6" width="8" height="18" rx="4" fill="#c4e7e5"/>
+                  <rect class="anim-eq anim-eq-2" x="14" y="2" width="8" height="22" rx="4" fill="#f59a1e"/>
+                  <rect class="anim-eq anim-eq-3" x="28" y="0" width="8" height="24" rx="4" fill="#f36b2e"/>
+                  <rect class="anim-eq anim-eq-4" x="42" y="2" width="8" height="22" rx="4" fill="#f59a1e"/>
+                  <rect class="anim-eq anim-eq-5" x="56" y="6" width="8" height="18" rx="4" fill="#c4e7e5"/>
+                </g>
+
+                <!-- Node Penerima Kiri: Wi-Fi 7 -->
+                <g class="anim-node-left">
+                  <rect x="24" y="196" width="92" height="54" rx="14" fill="#253c96" stroke="#c4e7e5" stroke-width="2.2"/>
+                  <path d="M58 215 a16 16 0 0 1 24 0" fill="none" stroke="#c4e7e5" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M63 220 a9 9 0 0 1 14 0" fill="none" stroke="#f59a1e" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="70" cy="224" r="2.2" fill="#f36b2e"/>
+                  <text x="70" y="241" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" fill="#ffffff">Wi-Fi 7</text>
+                </g>
+
+                <!-- Node Penerima Kanan: 5G / IoT -->
+                <g class="anim-node-right">
+                  <rect x="244" y="196" width="92" height="54" rx="14" fill="#253c96" stroke="#f59a1e" stroke-width="2.2"/>
+                  <rect x="279" y="208" width="22" height="15" rx="4" fill="none" stroke="#f59a1e" stroke-width="2"/>
+                  <circle cx="290" cy="215.5" r="2.5" fill="#c4e7e5"/>
+                  <text x="290" y="241" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" fill="#ffffff">5G / IoT</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress & Daftar 8 Bab di Beranda -->
+      <div class="section-pad">
+        <div class="container">
+          <div class="progress-box reveal">
+            <div class="progress-top">
+              <div>
+                <h2 style="font-size: 1.35rem;">Progres Belajar Anda</h2>
+                <p style="font-size: 0.94rem;">Tersimpan otomatis di perangkat ini (localStorage).</p>
+              </div>
+              <strong class="js-progress-text" style="color: var(--brilliant-blue); font-size: 1.05rem;">0 dari 8 bab selesai (0%)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill js-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="section-header reveal">
+            <span class="section-badge">Peta Materi</span>
+            <h2>Daftar 8 Bab Pembelajaran</h2>
+            <p>Pilih bab mana saja untuk langsung mempelajari teori, diagram, contoh nyata, dan latihan singkat.</p>
+          </div>
+
+          <div class="grid-4" id="home-chapters-grid"></div>
+
+          <!-- Galeri Video Pembelajaran YouTube -->
+          <div class="video-section-divider">
+            <div class="section-header reveal">
+              <span class="section-badge">Video Pembelajaran</span>
+              <h2>Tonton Penjelasan dari YouTube</h2>
+              <p>Putar video penjelasan sistem nirkabel pilihan langsung di sini untuk memperdalam pemahaman Anda.</p>
+            </div>
+
+            <div class="glossary-filters" id="home-video-filters" aria-label="Filter bahasa video">
+              <button type="button" class="filter-pill active" data-lang="Semua">Semua Video</button>
+              <button type="button" class="filter-pill" data-lang="Indonesia">Bahasa Indonesia</button>
+              <button type="button" class="filter-pill" data-lang="Inggris">Bahasa Inggris</button>
+            </div>
+
+            <div class="grid-3" id="home-videos-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. HALAMAN TUJUAN PEMBELAJARAN
+         ==================================================================== -->
+    <section id="page-tujuan" class="page-section">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-badge">Panduan Awal</span>
+            <h1>Tujuan Pembelajaran &amp; Petunjuk Penggunaan</h1>
+            <p>Dirancang khusus untuk mahasiswa Teknik Informatika yang baru mempelajari dasar-dasar komunikasi dan jaringan nirkabel.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card card-ocean reveal">
+              <h2 style="margin-bottom: 14px;">Capaian Pembelajaran Mahasiswa</h2>
+              <ol style="margin-left: 20px; display: grid; gap: 10px;">
+                <li><strong>Memahami konsep dasar &amp; evolusi:</strong> Menjelaskan prinsip kerja sistem nirkabel beserta kelebihan dan tantangannya dibanding jaringan kabel.</li>
+                <li><strong>Menganalisis gelombang elektromagnetik:</strong> Menghitung hubungan frekuensi (<i>f</i>), panjang gelombang (<i>λ</i>), amplitudo, dan bandwidth.</li>
+                <li><strong>Mengidentifikasi komponen &amp; propagasi:</strong> Membedakan fungsi pemancar, penerima, antena omnidirectional/directional, serta fenomena propagasi seperti refleksi, difraksi, dan multipath.</li>
+                <li><strong>Memahami modulasi &amp; teknologi modern:</strong> Menjelaskan AM, FM, ASK, FSK, PSK, QAM, OFDM, serta membandingkan Wi-Fi (hingga Wi-Fi 7), Bluetooth, NFC, RFID, Zigbee, LoRa, 1G–5G, dan satelit.</li>
+                <li><strong>Menerapkan keamanan &amp; solusi nyata:</strong> Mengevaluasi standar WEP hingga WPA3 serta merancang solusi penerapan nirkabel pada IoT, Smart Home, kesehatan, transportasi, dan industri.</li>
+              </ol>
+            </article>
+
+            <article class="card reveal reveal-delay-1">
+              <h2 style="margin-bottom: 14px;">Petunjuk Penggunaan Website</h2>
+              <div style="display: grid; gap: 14px;">
+                <div class="task-detail-block">
+                  <h4>1. Pelajari Materi Berurutan (Bab 1–8)</h4>
+                  <p style="font-size: 0.94rem;">Gunakan menu <strong>Materi</strong>. Klik <em>Tandai Bab Selesai</em> atau lanjutkan dengan tombol <em>Bab Berikutnya</em> agar progres Anda tercatat otomatis.</p>
+                </div>
+                <div class="task-detail-block">
+                  <h4>2. Eksperimen di Simulasi Interaktif</h4>
+                  <p style="font-size: 0.94rem;">Buka menu <strong>Simulasi</strong> untuk menggeser slider frekuensi, melihat bentuk modulasi AM/FM/ASK/FSK/PSK, dan menghitung redaman FSPL.</p>
+                </div>
+                <div class="task-detail-block">
+                  <h4>3. Kerjakan &amp; Kumpulkan Tugas</h4>
+                  <p style="font-size: 0.94rem;">Buka menu <strong>Tugas</strong> setelah mempelajari bab terkait. Ikuti petunjuk dan tekan tombol <em>Kumpulkan Tugas</em> sesuai tenggat waktu.</p>
+                </div>
+                <div class="task-detail-block">
+                  <h4>4. Uji Diri dengan Kuis &amp; Glosarium</h4>
+                  <p style="font-size: 0.94rem;">Selesaikan <strong>Kuis</strong> 20 soal acak untuk mengecek pemahaman akhir, dan gunakan <strong>Glosarium</strong> jika menemukan istilah asing.</p>
+                </div>
+              </div>
+              <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="#materi" class="btn btn-primary">Buka Materi Bab 1 →</a>
+                <a href="#tugas" class="btn btn-blue">Lihat Halaman Tugas</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. HALAMAN MATERI (Sidebar + Konten + Progress localStorage)
+         ==================================================================== -->
+    <section id="page-materi" class="page-section">
+      <div class="section-pad">
+        <div class="container">
+          <div class="progress-box">
+            <div class="progress-top">
+              <strong>Progres Pembelajaran Materi</strong>
+              <strong class="js-progress-text" style="color: var(--brilliant-blue);">0 dari 8 bab selesai (0%)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill js-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="materi-layout">
+            <aside class="materi-sidebar" aria-label="Daftar Bab Materi">
+              <h3>Daftar Bab</h3>
+              <p style="font-size: 0.88rem;">Pilih bab untuk membaca penjelasan lengkap &amp; latihan singkat.</p>
+              <ul class="sidebar-list" id="materi-sidebar-list"></ul>
+            </aside>
+
+            <article class="materi-content" id="materi-content-box"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. HALAMAN TUGAS (Fokus Utama Bersama Materi)
+         ==================================================================== -->
+    <section id="page-tugas" class="page-section">
+      <div class="section-pad section-ocean-soft">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-badge">Penugasan Kuliah</span>
+            <h1>Daftar Tugas Sistem Nirkabel</h1>
+            <p>Kerjakan keempat tugas berikut sesuai cakupan bab yang telah dipelajari, lalu unggah berkas melalui tombol <strong>Kumpulkan Tugas</strong> pada masing-masing kartu.</p>
+          </div>
+
+          <div class="grid-2" id="tugas-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. HALAMAN SIMULASI INTERAKTIF
+         ==================================================================== -->
+    <section id="page-simulasi" class="page-section">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-badge">Laboratorium Virtual</span>
+            <h1>Simulasi Interaktif Sistem Nirkabel</h1>
+            <p>Ubah parameter secara langsung untuk melihat perilaku gelombang, teknik modulasi, dan redaman propagasi ruang bebas.</p>
+          </div>
+
+          <div class="sim-tabs" role="tablist">
+            <button type="button" class="sim-tab-btn active" data-sim="gelombang">1. Visualisasi Gelombang</button>
+            <button type="button" class="sim-tab-btn" data-sim="modulasi">2. Visualisasi Modulasi</button>
+            <button type="button" class="sim-tab-btn" data-sim="fspl">3. Kalkulator FSPL</button>
+          </div>
+
+          <!-- Simulasi 1: Gelombang -->
+          <div class="sim-panel active" id="sim-gelombang">
+            <div class="sim-grid">
+              <div class="sim-controls">
+                <h3>Kontrol Gelombang</h3>
+                <div class="control-group">
+                  <label for="sim-freq-slider"><span>Frekuensi (<i>f</i>)</span> <span id="sim-freq-val">2,40 GHz</span></label>
+                  <input type="range" id="sim-freq-slider" min="100" max="6000" step="50" value="2400" />
+                </div>
+                <div class="control-group">
+                  <label for="sim-amp-slider"><span>Amplitudo (<i>A</i>)</span> <span id="sim-amp-val">70%</span></label>
+                  <input type="range" id="sim-amp-slider" min="15" max="100" step="5" value="70" />
+                </div>
+                <div>
+                  <strong style="display: block; font-size: 0.9rem; margin-bottom: 8px;">Preset Frekuensi Populer:</strong>
+                  <div class="preset-grid">
+                    <button type="button" class="btn btn-sm btn-blue wave-preset-btn" data-freq="100">FM 100 MHz</button>
+                    <button type="button" class="btn btn-sm btn-blue wave-preset-btn" data-freq="923">LoRa 923 MHz</button>
+                    <button type="button" class="btn btn-sm btn-blue wave-preset-btn" data-freq="2400">Wi-Fi 2,4 GHz</button>
+                    <button type="button" class="btn btn-sm btn-blue wave-preset-btn" data-freq="5000">Wi-Fi 5 GHz</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="sim-canvas-wrap">
+                  <canvas id="wave-canvas" width="760" height="280"></canvas>
+                </div>
+                <div class="sim-readout">
+                  <div class="readout-pill">
+                    <span>Frekuensi (<i>f</i>)</span>
+                    <strong id="out-wave-freq">2,40 GHz</strong>
+                  </div>
+                  <div class="readout-pill">
+                    <span>Panjang Gelombang (<i>λ = c / f</i>)</span>
+                    <strong id="out-wave-lambda">12,50 cm</strong>
+                  </div>
+                  <div class="readout-pill">
+                    <span>Amplitudo Relatif</span>
+                    <strong id="out-wave-amp">70%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulasi 2: Modulasi AM, FM, ASK, FSK, PSK -->
+          <div class="sim-panel" id="sim-modulasi">
+            <div class="sim-grid">
+              <div class="sim-controls">
+                <h3>Pilih Teknik Modulasi</h3>
+                <div class="mod-btn-group">
+                  <button type="button" class="mod-btn active" data-mod="AM">AM</button>
+                  <button type="button" class="mod-btn" data-mod="FM">FM</button>
+                  <button type="button" class="mod-btn" data-mod="ASK">ASK</button>
+                  <button type="button" class="mod-btn" data-mod="FSK">FSK</button>
+                  <button type="button" class="mod-btn" data-mod="PSK">PSK</button>
+                </div>
+
+                <div class="control-group" id="mod-bits-group" style="display: none;">
+                  <label for="sim-mod-bits">Deretan Bit Digital (0 &amp; 1)</label>
+                  <input type="text" id="sim-mod-bits" value="10110010" maxlength="12" placeholder="Contoh: 10110010" />
+                </div>
+
+                <div class="control-group">
+                  <label for="sim-mod-carrier">Frekuensi Carrier <span id="sim-carrier-val">4x</span></label>
+                  <input type="range" id="sim-mod-carrier" min="2" max="7" step="1" value="4" />
+                </div>
+
+                <div class="callout-box" style="margin: 0; background-color: var(--white);">
+                  <p id="mod-explanation" style="font-size: 0.9rem; margin: 0;"></p>
+                </div>
+              </div>
+
+              <div class="sim-canvas-wrap">
+                <canvas id="mod-canvas" width="760" height="310"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulasi 3: Kalkulator FSPL -->
+          <div class="sim-panel" id="sim-fspl">
+            <div class="sim-grid">
+              <div class="sim-controls">
+                <h3>Parameter FSPL</h3>
+                <div class="control-group">
+                  <label for="fspl-dist"><span>Jarak <i>d</i> (dalam km)</span></label>
+                  <input type="number" id="fspl-dist" value="0.05" min="0.001" step="0.01" />
+                </div>
+                <div class="control-group">
+                  <label for="fspl-freq"><span>Frekuensi <i>f</i> (dalam MHz)</span></label>
+                  <input type="number" id="fspl-freq" value="2400" min="1" step="10" />
+                </div>
+                <div>
+                  <strong style="display: block; font-size: 0.9rem; margin-bottom: 8px;">Contoh Skenario Cepat:</strong>
+                  <div class="preset-grid">
+                    <button type="button" class="btn btn-sm btn-blue fspl-preset-btn" data-dist="0.05" data-freq="2400">Wi-Fi 2,4 GHz (50 m)</button>
+                    <button type="button" class="btn btn-sm btn-blue fspl-preset-btn" data-dist="0.05" data-freq="5000">Wi-Fi 5 GHz (50 m)</button>
+                    <button type="button" class="btn btn-sm btn-blue fspl-preset-btn" data-dist="5" data-freq="923">LoRa 923 MHz (5 km)</button>
+                    <button type="button" class="btn btn-sm btn-blue fspl-preset-btn" data-dist="2" data-freq="1800">4G 1800 MHz (2 km)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="card card-ocean" style="margin-bottom: 16px;">
+                  <h3>Rumus Free Space Path Loss (FSPL)</h3>
+                  <p style="font-size: 1.05rem; font-weight: 800; margin: 8px 0;">
+                    FSPL (dB) = 20 log<sub>10</sub>(<i>d</i><sub>km</sub>) + 20 log<sub>10</sub>(<i>f</i><sub>MHz</sub>) + 32,44
+                  </p>
+                  <p id="fspl-formula-detail" style="font-family: var(--font-mono); font-size: 0.9rem; background: var(--white); padding: 10px 12px; border-radius: 10px;"></p>
+                </div>
+                <div class="sim-readout">
+                  <div class="readout-pill">
+                    <span>Nilai Redaman (FSPL)</span>
+                    <strong id="out-fspl-db">74,02 dB</strong>
+                  </div>
+                  <div class="readout-pill">
+                    <span>Jarak Tempuh</span>
+                    <strong id="out-fspl-meters">50 m</strong>
+                  </div>
+                  <div class="readout-pill">
+                    <span>Interpretasi</span>
+                    <strong id="out-fspl-status" style="font-size: 0.98rem;">Redaman Sedang</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. HALAMAN KUIS (20 Soal Acak + Skor + Pembahasan)
+         ==================================================================== -->
+    <section id="page-kuis" class="page-section">
+      <div class="section-pad section-ocean-soft">
+        <div class="container" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. HALAMAN GLOSARIUM
+         ==================================================================== -->
+    <section id="page-glosarium" class="page-section">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-badge">Kamus Mini</span>
+            <h1>Glosarium Istilah Sistem Nirkabel</h1>
+            <p>Cari istilah teknis mulai dari gelombang, modulasi, propagasi, teknologi, hingga keamanan nirkabel.</p>
+          </div>
+
+          <div class="search-bar-wrap">
+            <input type="search" id="glosarium-search" class="search-input" placeholder="Ketik kata kunci (misal: OFDM, LoRa, WPA3, multipath)..." aria-label="Cari istilah glosarium" />
+          </div>
+
+          <div class="glossary-filters" id="glosarium-filters" aria-label="Filter kategori glosarium"></div>
+
+          <div class="grid-3" id="glosarium-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. HALAMAN TENTANG & REFERENSI ASLI
+         ==================================================================== -->
+    <section id="page-tentang" class="page-section">
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-badge">Informasi Akademik</span>
+            <h1>Tentang Media Pembelajaran Ini</h1>
+            <p>Dikembangkan sebagai proyek tugas kuliah jurusan Teknik Informatika untuk membantu mahasiswa memahami konsep Sistem Nirkabel secara visual dan interaktif.</p>
+          </div>
+
+          <div class="grid-2 tentang-grid">
+            <div class="tentang-left-col">
+              <article class="profile-card reveal">
+                <div class="profile-header">
+                  <div class="profile-avatar" aria-hidden="true">CB</div>
+                  <div>
+                    <h2 style="margin-bottom: 2px;">Identitas Pengembang</h2>
+                    <p style="font-size: 0.92rem; font-weight: 700;">Mahasiswa Teknik Informatika</p>
+                  </div>
+                </div>
+                <table class="profile-table">
+                  <tbody>
+                    <tr>
+                      <td>Nama</td>
+                      <td><strong>Chevan Briyan Breemer</strong></td>
+                    </tr>
+                    <tr>
+                      <td>NIM</td>
+                      <td><strong>A123037</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Universitas</td>
+                      <td><strong>Universitas Nahdlatul Ulama</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Mata Kuliah</td>
+                      <td><strong>E-Learning</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Dosen Pengampu</td>
+                      <td><strong>Ibu Yuliana</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+
+              <article class="card reveal">
+                <h2 style="margin-bottom: 10px;">Ringkasan Website Pembelajaran</h2>
+                <p style="font-size: 0.95rem; margin-bottom: 12px;">
+                  Media pembelajaran interaktif ini dibangun menggunakan <strong>HTML, CSS, dan JavaScript murni</strong> tanpa backend maupun proses build, sehingga dapat dibuka langsung dari <code>index.html</code> ataupun di-hosting di GitHub Pages.
+                </p>
+                <ul style="margin-left: 20px; display: grid; gap: 6px; font-size: 0.94rem;">
+                  <li><strong>Materi &amp; Tugas:</strong> 8 Bab terstruktur dengan diagram SVG, latihan singkat, progres tersimpan di <code>localStorage</code>, dan 4 kartu tugas kuliah.</li>
+                  <li><strong>Simulasi &amp; Kuis:</strong> 3 laboratorium visual real-time (Gelombang, Modulasi, FSPL) serta 20 soal kuis acak lengkap dengan pembahasan.</li>
+                  <li><strong>Video &amp; Konfigurasi Mudah:</strong> Semua link pengumpulan tugas (Google Form) dan video YouTube terpusat di file <code>js/config.js</code>.</li>
+                </ul>
+              </article>
+            </div>
+
+            <article class="card reveal reveal-delay-1">
+              <h2 style="margin-bottom: 12px;">Daftar Referensi Resmi</h2>
+              <ol class="ref-list">
+                <li>Stallings, William. <em>Wireless Communications &amp; Networks</em> (2nd Edition). Pearson / Prentice Hall, 2005.</li>
+                <li>Goldsmith, Andrea. <em>Wireless Communications</em>. Cambridge University Press, 2005.</li>
+                <li>Kurose, James F., &amp; Ross, Keith W. <em>Computer Networking: A Top-Down Approach</em> (8th Edition), Chapter 7: Wireless and Mobile Networks. Pearson, 2021.</li>
+                <li>Tanenbaum, Andrew S., &amp; Wetherall, David J. <em>Computer Networks</em> (5th Edition). Pearson, 2011.</li>
+                <li>IEEE Standards Association. <em>IEEE Std 802.11™ (Wireless LAN Specifications)</em> &amp; Wi-Fi Alliance WPA3™ / Wi-Fi 7 Documentation (<a href="https://www.wi-fi.org/" target="_blank" rel="noopener noreferrer">wi-fi.org</a>).</li>
+                <li>3GPP. <em>5G NR (New Radio) Technical Specifications</em> (<a href="https://www.3gpp.org/" target="_blank" rel="noopener noreferrer">3gpp.org</a>).</li>
+                <li>Bluetooth SIG &amp; LoRa Alliance. <em>Bluetooth Core Specification</em> (<a href="https://www.bluetooth.com/" target="_blank" rel="noopener noreferrer">bluetooth.com</a>) &amp; <em>LoRaWAN® Regional Parameters</em> (<a href="https://lora-alliance.org/" target="_blank" rel="noopener noreferrer">lora-alliance.org</a>).</li>
+              </ol>
+
+              <h3 style="margin: 22px 0 10px; font-size: 1.15rem;">Referensi Video Pembelajaran (YouTube)</h3>
+              <ol class="ref-list" id="video-references-list"></ol>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts (tanpa build & aman dibuka langsung lewat file://) -->
+  <script src="js/config.js?v=19"></script>
+  <script src="js/data-materi.js?v=4"></script>
+  <script src="js/data-tugas.js?v=4"></script>
+  <script src="js/data-kuis.js?v=4"></script>
+  <script src="js/data-glosarium.js?v=4"></script>
+  <script src="js/simulasi.js?v=7"></script>
+  <script src="js/kuis.js?v=7"></script>
+  <script src="js/app.js?v=20"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* ==========================================================================
+   CSS Variables & Design Tokens - Sistem Nirkabel
+   ========================================================================== */
+:root {
+  /* Palet Warna Wajib */
+  --sunset-orange: #f36b2e;
+  --sunset-orange-hover: #ff7f45;
+  --mango: #f59a1e;
+  --mango-soft: #fde3b4;
+  --ocean-water: #c4e7e5;
+  --ocean-water-light: #e7f6f5;
+  --brilliant-blue: #253c96;
+  --brilliant-blue-dark: #1d307a;
+  --oiler-navy: #19244e;
+  --white: #ffffff;
+
+  /* Warna Semantik & Kontras */
+  --bg-page: #f7fbfb;
+  --text-main: var(--oiler-navy);
+  --text-heading: var(--brilliant-blue);
+  --text-on-dark: var(--white);
+  --text-on-accent: var(--oiler-navy);
+  --border-soft: rgba(37, 60, 150, 0.14);
+
+  /* Tipografi */
+  --font-heading: 'Fredoka', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+
+  /* Sudut Membulat (Playful & Modern) */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Bayangan Halus */
+  --shadow-sm: 0 4px 12px rgba(25, 36, 78, 0.08);
+  --shadow-md: 0 10px 26px rgba(25, 36, 78, 0.12);
+  --shadow-lg: 0 18px 40px rgba(25, 36, 78, 0.16);
+
+  /* Transisi & Layout */
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 1680px;
+  --navbar-height: 74px;
+}
